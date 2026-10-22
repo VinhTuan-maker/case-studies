@@ -88,23 +88,6 @@ section{padding-block:44px;border-top:1px solid var(--line);display:flex;flex-di
 .part .tag{font-family:var(--f-mono);font-size:.75rem;color:var(--accent)}
 .part.sales .tag{color:var(--amber)}
 
-/* flow diagram */
-.flow{display:flex;flex-wrap:wrap;gap:0;align-items:stretch}
-.step{flex:1 1 150px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;position:relative}
-.step .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
-.step b{font-family:var(--f-display);font-size:1.02rem}
-.step p{font-size:.88rem;color:var(--muted);line-height:1.5}
-.step.store{background:var(--accent-soft);border-color:transparent}
-.step.human{background:var(--amber-soft);border-color:transparent}
-.arrow{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:var(--f-mono)}
-@media (max-width:720px){
-  .flow{flex-direction:column}
-  .arrow{flex-basis:24px;transform:rotate(90deg)}
-}
-.flow-label{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
-.flow-label i{font-style:normal;display:inline-flex;align-items:center;gap:6px}
-.sw{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
-
 /* checklist */
 .gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .gate div{border-left:3px solid var(--accent);padding:4px 0 4px 14px;min-width:0}
@@ -320,31 +303,16 @@ footer{padding-top:32px;border-top:1px solid var(--line);font-size:.85rem;color:
     <span class="eyebrow"><span class="en">One run</span><span class="vi">Một lượt chạy</span></span>
     <h2><span class="en">One account, one loop, one report</span><span class="vi">Một tài khoản, một vòng lặp, một báo cáo</span></h2>
   </div>
-  <div class="flow-label">
-    <i><span class="sw" style="background:var(--surface)"></span><span class="en">Claude + cron (sandbox) → browser</span><span class="vi">Claude + cron (sandbox) → trình duyệt</span></i>
-    <i><span class="sw" style="background:var(--accent-soft)"></span><span class="en">server decides and records</span><span class="vi">server quyết định và ghi lại</span></i>
-  </div>
-  <div class="flow" aria-label="One outreach run">
-    <div class="step store"><span class="n">1</span><b><span class="en">Pick account</span><span class="vi">Chọn tài khoản</span></b><p><span class="en">Enabled, not locked, rested at least an hour, fewest actions today</span><span class="vi">Đang bật, không bị khoá, đã nghỉ ít nhất một giờ, ít việc nhất trong ngày</span></p></div>
-    <div class="arrow">→</div>
-    <div class="step"><span class="n">2</span><b><span class="en">Read groups</span><span class="vi">Đọc group</span></b><p><span class="en">Latest posts from each group; the server classifies each author as seller, buyer or other</span><span class="vi">Bài mới nhất của từng group; server phân loại người đăng là người bán, người mua hay khác</span></p></div>
-    <div class="arrow">→</div>
-    <div class="step store"><span class="n">3</span><b><span class="en">Next task</span><span class="vi">Việc kế tiếp</span></b><p><span class="en">One task at a time: queued messages first, new connections last</span><span class="vi">Mỗi lần một việc: tin đang chờ gửi trước, kết nối mới sau cùng</span></p></div>
-    <div class="arrow">→</div>
-    <div class="step"><span class="n">4</span><b><span class="en">Do it</span><span class="vi">Thực hiện</span></b><p><span class="en">Claude, started by cron, runs code in its sandbox to control the browser from the recipe; screenshot before and after every write</span><span class="vi">Claude (cron kích hoạt) chạy code trong sandbox, điều khiển trình duyệt theo mẫu; chụp ảnh trước và sau mỗi thao tác ghi</span></p></div>
-    <div class="arrow">→</div>
-    <div class="step store"><span class="n">5</span><b><span class="en">Report</span><span class="vi">Báo cáo</span></b><p><span class="en">Server checks recipient and exact text, moves the lead forward, logs the action</span><span class="vi">Server đối chiếu người nhận và nguyên văn tin, chuyển trạng thái lead, ghi log</span></p></div>
-  </div>
-  <div class="col stack">
-    <p class="en">Steps 3 to 5 repeat until the server says there is nothing left, the account has done its share for this run, or a checkpoint appears. The browser is always closed at the end, and the run ends with a short report: tasks done by type, errors, and conversations waiting for a person.</p>
-    <p class="vi">Bước 3 đến 5 lặp lại cho tới khi server báo hết việc, tài khoản đã làm đủ phần của lượt này, hoặc gặp checkpoint. Cuối lượt luôn đóng trình duyệt, kèm một báo cáo ngắn: số việc theo loại, các lỗi, và các hội thoại đang chờ người xử lý.</p>
-    <p class="en">Three schedules share this loop: a main run (read groups, then tasks), a tasks-only run, and a separate run that asks to join a few new groups. The next run rotates to another account, and a seller stays with the first account that took them.</p>
-    <p class="vi">Ba lịch chạy dùng chung vòng lặp này: lượt chính (đọc group rồi làm việc), lượt chỉ làm việc, và một lượt riêng để xin vào vài group mới. Lượt sau tự xoay sang tài khoản khác, còn mỗi người bán thì ở lại với tài khoản đầu tiên nhận họ.</p>
-  </div>
   <figure class="diagram">
     <iframe src="outreach-agent-flow.html" title="Outreach flow: from reading groups to replying to sellers" loading="lazy"></iframe>
     <figcaption><span class="en">The whole flow in one picture: reading groups, classifying posters, connecting, matching a request, the opening message, and replies. Labels are in Vietnamese. <a href="outreach-agent-flow.html" target="_blank" rel="noopener">Open full screen ↗</a></span><span class="vi">Toàn bộ luồng trong một hình: đọc group, phân loại người đăng, kết nối, ghép yêu cầu mua, tin mở đầu và trả lời. <a href="outreach-agent-flow.html" target="_blank" rel="noopener">Mở toàn màn hình ↗</a></span></figcaption>
   </figure>
+  <div class="col stack">
+    <p class="en">Each run takes one account: enabled, not locked, rested at least an hour, with the fewest actions today. It reads that account's groups, then asks the server for the next task one at a time (queued messages first, new connections last). Claude, started by cron, runs code in its sandbox to drive the browser and takes a screenshot before and after every write; the server checks the recipient and the exact text before moving the lead forward. The loop stops when the server says there is nothing left, the account has done its share for this run, or a checkpoint appears. The browser is always closed at the end, and the run ends with a short report: tasks done by type, errors, and conversations waiting for a person.</p>
+    <p class="vi">Mỗi lượt lấy một tài khoản: đang bật, không bị khoá, đã nghỉ ít nhất một giờ, ít việc nhất trong ngày. Lượt đó đọc các group của tài khoản, rồi hỏi server từng việc kế tiếp (tin đang chờ gửi trước, kết nối mới sau cùng). Claude (cron kích hoạt) chạy code trong sandbox để điều khiển trình duyệt, chụp ảnh trước và sau mỗi thao tác ghi; server đối chiếu người nhận và nguyên văn tin rồi mới chuyển trạng thái lead. Vòng lặp dừng khi server báo hết việc, tài khoản đã làm đủ phần của lượt này, hoặc gặp checkpoint. Cuối lượt luôn đóng trình duyệt, kèm một báo cáo ngắn: số việc theo loại, các lỗi, và các hội thoại đang chờ người xử lý.</p>
+    <p class="en">Three schedules share this loop: a main run (read groups, then tasks), a tasks-only run, and a separate run that asks to join a few new groups. The next run rotates to another account, and a seller stays with the first account that took them.</p>
+    <p class="vi">Ba lịch chạy dùng chung vòng lặp này: lượt chính (đọc group rồi làm việc), lượt chỉ làm việc, và một lượt riêng để xin vào vài group mới. Lượt sau tự xoay sang tài khoản khác, còn mỗi người bán thì ở lại với tài khoản đầu tiên nhận họ.</p>
+  </div>
 </section>
 
 <section>
